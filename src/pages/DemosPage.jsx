@@ -22,9 +22,10 @@ const VOICES = [
 ]
 
 // Demo clips + scripts.json live in a public Catalyst Stratus bucket, not in
-// the frontend bundle. Set VITE_DEMO_AUDIO_BASE to the bucket URL, e.g.
-// https://demo-audio-development.zohostratus.in
-const AUDIO_BASE = (import.meta.env.VITE_DEMO_AUDIO_BASE || '/demo-audio').replace(/\/+$/, '')
+// the frontend bundle. VITE_DEMO_AUDIO_BASE overrides the bucket URL; the
+// default keeps hosted builds (Slate) working without extra env setup.
+const AUDIO_BASE = (import.meta.env.VITE_DEMO_AUDIO_BASE
+  || 'https://demo-audio-development.zohostratus.in').replace(/\/+$/, '')
 
 const fmt = s => (Number.isFinite(s) ? `0:${String(Math.floor(s)).padStart(2, '0')}` : '0:00')
 
