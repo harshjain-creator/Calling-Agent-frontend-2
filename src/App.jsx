@@ -11,6 +11,7 @@ import Contact      from '@/pages/Contact'
 import DemoForm     from '@/pages/DemoForm'
 
 import Simulator            from '@/pages/Simulator'
+import DemosPage            from '@/pages/DemosPage'
 import ClientDashboard      from '@/pages/ClientDashboard'
 import AdminCalls           from '@/pages/AdminCalls'
 import AdminCallDetail      from '@/pages/AdminCallDetail'
@@ -29,6 +30,8 @@ export default function App() {
         <Route element={<PublicLayout />}>
           {/* Public static demo sandbox — open to anonymous visitors from the landing page. */}
           <Route path="/simulator" element={<Simulator />} />
+          {/* Industry demo library — open to everyone, signed in or not */}
+          <Route path="/demos" element={<DemosPage />} />
 
           {/* Marketing routes — anonymous only. Authed users redirect to dashboard. */}
           <Route element={<RedirectIfAuthed />}>

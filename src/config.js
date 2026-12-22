@@ -9,6 +9,7 @@ export const COMPANY = {
 export const NAV_LINKS = [
   { label: 'Home',          to: '/' },
   { label: 'Features',      to: '/', hash: 'features' },
+  { label: 'Demos',         to: '/demos' },
   { label: 'Run Simulator', to: '/simulator' },
   { label: 'Contact Us',    to: '/', hash: 'contact' },
 ]
