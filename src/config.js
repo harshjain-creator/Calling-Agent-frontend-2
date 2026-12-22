@@ -1,4 +1,10 @@
-export const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8002').replace(/\/+$/, '')
+// VITE_API_URL overrides the backend. Without it, `npm run dev` talks to a local
+// backend and production builds (Slate) talk to Cloud Run — so hosted builds
+// work without extra env setup.
+const DEFAULT_API = import.meta.env.DEV
+  ? 'http://localhost:8002'
+  : 'https://ai-calling-agent-904122474688.asia-south1.run.app'
+export const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_API).replace(/\/+$/, '')
 
 export const COMPANY = {
   name: 'FI DIGITAL',
